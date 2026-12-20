@@ -156,6 +156,7 @@ let stage = 'starting';
   stage = 'leave this alone';
   await set({ level: 2 });
   await until(async () => (await radius(page, '#card')) >= 16, 'cards restyled at Balanced');
+  for (const p of await browser.pages()) if (p !== popup) await p.close(); // so the message below reaches the right tab
   const skipPage = await open('/styled.html');
   await popup.evaluate(async () => { const [t] = await chrome.tabs.query({ url: '*://127.0.0.1/styled.html' }); await chrome.tabs.sendMessage(t.id, { type: 'pick' }); });
   await skipPage.bringToFront();
