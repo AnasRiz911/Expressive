@@ -139,12 +139,12 @@ let stage = 'starting';
   await until(async () => (await radius(page, '#btn')) >= 100, 'the page to be restyled');
   await set({ sites: { [HOST]: { on: false } } });
   await until(async () => (await radius(page, '#btn')) === 0, 'the page to go back (site off, no reload)');
-  assert.strictEqual(await radius(page, '#card'), 4);
+  await until(async () => (await radius(page, '#card')) === 4, 'the card to go back too');
   await set({ sites: { [HOST]: { on: true } } });
   await until(async () => (await radius(page, '#btn')) >= 100, 'the page to be restyled again');
   await set({ level: 1 });
   await until(async () => (await radius(page, '#card')) === 4, 'Gentle to leave cards alone');
-  assert((await radius(page, '#inner')) >= 100, 'Gentle still restyles buttons');
+  await until(async () => (await radius(page, '#inner')) >= 100, 'Gentle to still restyle buttons');
   await set({ level: 3 });
   await until(async () => (await radius(page, '#card')) >= 16, 'Full to restyle cards');
   await set({ motion: false });
@@ -169,8 +169,8 @@ let stage = 'starting';
   await skipPage.mouse.click(1000 - 12 - 14 - 60, 800 - 16 - 28); // "Leave it alone"
   const saved = await until(async () => { const s = (await popup.evaluate(() => chrome.storage.local.get('settings'))).settings; return s && s.sites && s.sites[HOST] && s.sites[HOST].skip && s.sites[HOST].skip.length ? s.sites[HOST].skip : null; }, 'the skipped part to be saved');
   await until(async () => (await radius(skipPage, '#card')) === 4, 'the picked card to be left alone (' + saved + ')');
-  assert((await radius(skipPage, '#inner')) === 0, 'and what is inside it');
-  assert((await radius(skipPage, '#btn')) >= 100, 'but the rest of the page is still restyled');
+  await until(async () => (await radius(skipPage, '#inner')) === 0, 'what is inside the card to be left alone too');
+  await until(async () => (await radius(skipPage, '#btn')) >= 100, 'the rest of the page to stay restyled');
   console.log('ok: leave this alone', saved);
   await set({});
 
