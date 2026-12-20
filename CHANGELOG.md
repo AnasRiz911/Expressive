@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1
+- Inline badges and highlights (a span with a background) are rounded too.
+
 ## 0.1.0
 First release.
 

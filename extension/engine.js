@@ -154,7 +154,6 @@
     const bg = parseColor(cs.backgroundColor);
     const painted = (bg && bg.a > .04) || (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && cs.borderTopStyle !== 'hidden') || cs.boxShadow !== 'none';
     if (!painted || rad.round) return true;
-    if (cs.display === 'inline') return true;
     const fullBleed = w >= innerWidth - 8, pageSized = w * h > innerWidth * innerHeight * .7 || h > innerHeight * 2.5;
     if (fullBleed || pageSized) return true;
     const limit = level >= 3 ? 20 : 12;

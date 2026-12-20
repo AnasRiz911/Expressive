@@ -24,7 +24,7 @@ const pages = {
     img{display:block;width:240px;height:140px;margin:16px}
     </style><header id="bar">Site header</header><a class="btn" id="btn" href="#" onclick="window.__clicks=(window.__clicks||0)+1">Buy now</a>
     <div class="card" id="card"><span class="avatar" id="avatar"></span> <span class="badge" id="badge">new</span><p>Some text</p><button id="inner" style="border-radius:0;background:#06c;color:#fff;border:0;padding:6px 14px">Inner</button></div>
-    <div class="panel" id="panel">Panel</div><img id="img" src="${SVG}">`,
+    <div class="panel" id="panel">Panel</div><p>An <span id="mark" style="background:#ffe08a;padding:2px 6px">inline highlight</span> inside text.</p><img id="img" src="${SVG}">`,
   '/shadow.html': `<!doctype html><title>Shadow</title><script>
     class X extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<button id="ob">Open</button>'}}
     class Y extends HTMLElement{constructor(){super();window.__closed=this.attachShadow({mode:'closed'});window.__closed.innerHTML='<button id="cb">Closed</button><input type="text" id="ci">'}}
@@ -105,6 +105,7 @@ let stage = 'starting';
   assert((await radius(page, '#card')) >= 16, 'a card is rounded');
   assert((await radius(page, '#panel')) >= 16, 'a shadowed panel is rounded');
   assert((await radius(page, '#badge')) >= 10, 'a badge is rounded');
+  assert((await radius(page, '#mark')) >= 10, 'an inline highlight is rounded');
   assert((await radius(page, '#img')) >= 16, 'a picture is rounded');
   assert.strictEqual(await style(page, '#avatar'), '50%', 'a circle stays a circle');
   assert.strictEqual(await radius(page, '#bar'), 0, 'a full-width header stays square');
