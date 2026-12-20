@@ -93,7 +93,8 @@ let stage = 'starting';
   assert((await radius(page, '#t')) >= 14, 'text area is rounded');
   assert((await radius(page, '#pre')) >= 14, 'code block is rounded');
   assert.notStrictEqual(await style(page, '#b', 'borderTopStyle'), 'outset', 'the default button border is gone');
-  assert(/rgba?\(/.test(await style(page, '#b', 'backgroundColor')) && !/rgba\(0, 0, 0, 0\)/.test(await style(page, '#b', 'backgroundColor')), 'the plain button got a tonal fill');
+  const fill = await style(page, '#b', 'backgroundColor'); // Chrome reports a mixed colour as color(srgb ...)
+  assert(fill !== 'rgba(0, 0, 0, 0)' && fill !== 'rgb(239, 239, 239)', 'the plain button got a tonal fill, not the browser default: ' + fill);
   assert.notStrictEqual(await style(page, '#cb', 'accentColor'), 'auto', 'native checkbox takes the accent colour');
   console.log('ok: plain controls');
 
