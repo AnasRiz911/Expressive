@@ -1,0 +1,32 @@
+name: Test
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node test/unit.js
+      - run: npx --yes web-ext@8 lint --source-dir extension
+      - name: End to end in Chrome
+        run: |
+          npm i --no-save puppeteer-core@23
+          # Branded Chrome no longer loads extensions from the command line; Chrome for Testing does.
+          CHROME_PATH=$(npx --yes @puppeteer/browsers install chrome@stable --path /tmp/cft | awk '{print $2}')
+          CHROME_PATH=$CHROME_PATH node test/e2e.js
+      - name: Publish the screenshots to a branch
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          [ -d docs/screens ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan screens
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f docs/screens
+          git commit -qm "Screenshots from the test run"
+          git push -f origin screens

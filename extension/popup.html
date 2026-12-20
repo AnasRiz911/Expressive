@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css"><title>Expressive</title></head>
+<body>
+  <header><img src="icons/48.png" alt=""><div><h1>Expressive</h1><div class="sub" id="site">…</div></div></header>
+
+  <section class="card hero" style="--i:1">
+    <div class="grow"><b>Restyle this site</b><div class="state" id="state"></div></div>
+    <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Restyle this site"><i>✓</i></button>
+  </section>
+
+  <section class="card" style="--i:2">
+    <b>Strength</b>
+    <div class="seg" id="levels">
+      <button data-v="1">Gentle</button><button data-v="2">Balanced</button><button data-v="3">Full</button>
+    </div>
+    <div class="sub" id="levelNote"></div>
+    <b class="gap">Colour</b>
+    <div class="swatches" id="accents"></div>
+  </section>
+
+  <button class="btn" id="pick" style="--i:3">Leave something on this page alone</button>
+  <button class="btn" id="reset" style="--i:4">Reset this site</button>
+
+  <section class="card slim" style="--i:5">
+    <div class="grow"><b>Motion</b><div class="sub">Springy presses and pop-ups</div></div>
+    <button class="sw" id="motion" role="switch" aria-checked="true" aria-label="Motion"><i>✓</i></button>
+  </section>
+  <section class="card slim" style="--i:6">
+    <div class="grow"><b>On for new sites</b><div class="sub">Sites you have not set yourself</div></div>
+    <button class="sw" id="all" role="switch" aria-checked="true" aria-label="On for new sites"><i>✓</i></button>
+  </section>
+  <div class="note" id="msg" role="status"></div>
+  <script src="rules.js"></script><script src="ripple.js"></script><script src="popup.js"></script>
+</body></html>

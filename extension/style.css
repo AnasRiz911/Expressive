@@ -1,0 +1,40 @@
+/* Expressive's own popup, in the same Material 3 Expressive language it applies to the web. */
+:root { color-scheme: dark light; --bg:#141318; --surface:#1F1D24; --high:#2B2830; --text:#F5EFF2; --muted:#CAC4D0; --accent:#D0BCFF; --on-accent:#381E72; --accent-soft:#4A4458; --good:#A8DAB5;
+  --spring: cubic-bezier(.34,1.56,.64,1); --ease: cubic-bezier(.2,0,0,1); }
+@media (prefers-color-scheme: light) { :root { --bg:#FEF7FF; --surface:#F3EDF7; --high:#E6E0E9; --text:#1D1B20; --muted:#49454F; --accent:#6750A4; --on-accent:#FFFFFF; --accent-soft:#E8DEF8; --good:#1B6B3A; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; width: 340px; padding: 18px 16px 16px; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; animation: rise .6s var(--spring) both; }
+header img { width: 44px; height: 44px; border-radius: 16px; animation: pop .8s var(--spring) both .1s; }
+h1 { margin: 0; font-size: 22px; line-height: 1.1; color: var(--accent); }
+.sub { color: var(--muted); font-size: 12.5px; word-break: break-all; }
+b { font-weight: 650; } .gap { display: block; margin-top: 16px; }
+.card { background: var(--surface); border-radius: 32px; padding: 18px 20px; margin-top: 12px; animation: rise .6s var(--spring) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.hero { display: flex; align-items: center; gap: 12px; border-radius: 36px; } .slim { display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+.grow { flex: 1; min-width: 0; }
+.state { color: var(--muted); font-size: 13px; } .state.on { color: var(--good); }
+.state.on::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--good); animation: pulse 1.6s ease-in-out infinite; }
+button { position: relative; overflow: hidden; font: 650 14px system-ui, sans-serif; border: 0; cursor: pointer; border-radius: 999px; padding: 12px 20px; background: var(--high); color: var(--text);
+  transition: transform .35s var(--spring), border-radius .35s var(--spring), background .2s, color .2s; }
+button:hover:not(:disabled) { border-radius: 18px; } button:active:not(:disabled) { transform: scale(.94); border-radius: 14px; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn { display: block; width: 100%; margin-top: 10px; animation: rise .6s var(--spring) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.seg { display: flex; gap: 6px; margin-top: 10px; } .seg button { flex: 1; padding: 11px 6px; font-size: 13px; }
+.seg button.on { background: var(--accent); color: var(--on-accent); border-radius: 999px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.swatch { width: 34px; height: 34px; padding: 0; border-radius: 12px; transition: transform .35s var(--spring), border-radius .35s var(--spring); }
+.swatch:hover:not(:disabled) { border-radius: 50%; } .swatch.on { border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); transform: scale(1.08); }
+.swatch.auto { background: var(--high); color: var(--text); font-size: 13px; }
+.sw { width: 64px; height: 36px; padding: 0; flex: none; background: var(--high); border: 2px solid var(--muted); border-radius: 999px; transition: background .3s, border-color .3s; }
+.sw:hover:not(:disabled), .sw:active:not(:disabled) { border-radius: 999px; transform: none; }
+.sw i { position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--muted); display: grid; place-items: center; font-style: normal; font-size: 0;
+  transition: transform .45s var(--spring), width .25s var(--spring), height .25s var(--spring), margin .25s var(--spring), background .3s, font-size .2s; }
+.sw.on { background: var(--accent); border-color: var(--accent); }
+.sw.on i { transform: translateX(28px); width: 24px; height: 24px; margin-top: -12px; background: var(--on-accent); color: var(--accent); font-size: 15px; }
+.sw:active:not(:disabled) i { width: 30px; height: 30px; margin-top: -15px; } .sw.on:active:not(:disabled) i { transform: translateX(22px); }
+.note { min-height: 20px; margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; } .note.flash { animation: pop .5s var(--spring); color: var(--accent); }
+.rip { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .22; transform: scale(0); animation: ripple .65s var(--ease) forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px) scale(.96); } } @keyframes pop { from { opacity: 0; transform: scale(.5) rotate(-12deg); } }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } } @keyframes pulse { 50% { transform: scale(1.5); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
